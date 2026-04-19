@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Trout Tracker Game | Sawyer Homec</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700;800&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-container">
+      <div class="logo">
+        <div class="logo-circle">T</div>
+        <div class="logo-text">
+          <span class="logo-top">TROUT</span>
+          <span class="logo-bottom">TRACKER</span>
+        </div>
+      </div>
+
+      <nav class="desktop-nav">
+        <a href="index.html">About Me</a>
+        <a href="scratch.html">Fly Fishing</a>
+        <a href="app.html">Web App</a>
+        <a href="resume.html">Resume</a>
+      </nav>
+
+      <button class="menu-toggle" id="menuToggle" aria-label="Open menu">☰</button>
+    </div>
+
+    <nav class="mobile-nav" id="mobileNav">
+      <a href="index.html">About Me</a>
+      <a href="scratch.html">Fly Fishing</a>
+      <a href="app.html">Web App</a>
+      <a href="resume.html">Resume</a>
+    </nav>
+  </header>
+
+  <main class="hero">
+    <div class="container">
+      <div class="app-hero">
+        <p class="eyebrow">AI Web App</p>
+        <h1>Trout Tracker</h1>
+        <p class="section-text">
+          You get 8 casts to try and hook the hidden trout. Pick a number from 1 to 12. After each cast, I’ll tell you if the fish is in deeper or shallower water.
+        </p>
+      </div>
+
+      <div class="game-card">
+        <h2>Hook The Fish</h2>
+        <p><strong>Casts Left:</strong> <span id="castsLeft">8</span></p>
+        <p><strong>Best Hint:</strong> <span id="hintText">Start casting.</span></p>
+
+        <div class="game-controls">
+          <input type="number" id="guessInput" min="1" max="12" placeholder="Pick 1-12" />
+          <button id="guessButton">Cast</button>
+          <button id="resetButton" class="secondary-button">New Fish</button>
+        </div>
+
+        <p id="gameMessage" class="game-message">Try to hook the trout.</p>
+
+        <div class="score-row">
+          <div class="score-box">
+            <h3>Wins</h3>
+            <p id="wins">0</p>
+          </div>
+          <div class="score-box">
+            <h3>Losses</h3>
+            <p id="losses">0</p>
+          </div>
+          <div class="score-box">
+            <h3>Last Fish Spot</h3>
+            <p id="lastSpot">-</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="game-card" style="margin-top: 24px;">
+        <h2>How It Works</h2>
+        <ul class="custom-list">
+          <li>A trout is hiding at a random number from 1 to 12.</li>
+          <li>You get 8 casts to guess the right spot.</li>
+          <li>If your guess is too low, I’ll say the fish is deeper.</li>
+          <li>If your guess is too high, I’ll say the fish is shallower.</li>
+          <li>If you hit the right number, you hook the trout.</li>
+        </ul>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-content">
+      <p>© 2026 Sawyer Homec</p>
+      <p>Built with HTML, CSS, and JavaScript</p>
+    </div>
+  </footer>
+
+  <script>
+    const menuToggle = document.getElementById("menuToggle");
+    const mobileNav = document.getElementById("mobileNav");
+
+    menuToggle.addEventListener("click", () => {
+      mobileNav.style.display = mobileNav.style.display === "flex" ? "none" : "flex";
+    });
+
+    const guessInput = document.getElementById("guessInput");
+    const guessButton = document.getElementById("guessButton");
+    const resetButton = document.getElementById("resetButton");
+    const castsLeftText = document.getElementById("castsLeft");
+    const hintText = document.getElementById("hintText");
+    const gameMessage = document.getElementById("gameMessage");
+    const winsText = document.getElementById("wins");
+    const lossesText = document.getElementById("losses");
+    const lastSpotText = document.getElementById("lastSpot");
+
+    let fishSpot = Math.floor(Math.random() * 12) + 1;
+    let castsLeft = 8;
+    let wins = 0;
+    let losses = 0;
+    let gameOver = false;
+
+    function updateDisplay() {
+      castsLeftText.textContent = castsLeft;
+      winsText.textContent = wins;
+      lossesText.textContent = losses;
+    }
+
+    function resetGame() {
+      fishSpot = Math.floor(Math.random() * 12) + 1;
+      castsLeft = 8;
+      gameOver = false;
+      hintText.textContent = "Start casting.";
+      gameMessage.textContent = "A new trout is hiding. Try to hook it.";
+      guessInput.value = "";
+      lastSpotText.textContent = "-";
+      updateDisplay();
+    }
+
+    guessButton.addEventListener("click", () => {
+      if (gameOver) return;
+
+      const guess = Number(guessInput.value);
+
+      if (!Number.isInteger(guess) || guess < 1 || guess > 12) {
+        gameMessage.textContent = "Pick a whole number from 1 to 12.";
+        return;
+      }
+
+      castsLeft--;
+
+      if (guess === fishSpot) {
+        wins++;
+        gameOver = true;
+        lastSpotText.textContent = fishSpot;
+        hintText.textContent = "Perfect cast.";
+        gameMessage.textContent = "You hooked the trout.";
+        updateDisplay();
+        return;
+      }
+
+      if (castsLeft === 0) {
+        losses++;
+        gameOver = true;
+        lastSpotText.textContent = fishSpot;
+        hintText.textContent = "Too late.";
+        gameMessage.textContent = `No more casts. The trout was at ${fishSpot}.`;
+        updateDisplay();
+        return;
+      }
+
+      if (guess < fishSpot) {
+        hintText.textContent = "The fish is in deeper water.";
+        gameMessage.textContent = "Too shallow. Try a higher number.";
+      } else {
+        hintText.textContent = "The fish moved shallower.";
+        gameMessage.textContent = "Too deep. Try a lower number.";
+      }
+
+      updateDisplay();
+    });
+
+    resetButton.addEventListener("click", resetGame);
+
+    updateDisplay();
+  </script>
+</body>
+</html>

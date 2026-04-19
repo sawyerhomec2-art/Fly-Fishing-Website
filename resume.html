@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Resume | Sawyer Homec</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700;800&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="styles.css" />
+</head>
+
+<body>
+
+<header class="site-header">
+  <div class="container nav-container">
+    <div class="logo">
+      <div class="logo-circle">S</div>
+      <div class="logo-text">
+        <span class="logo-top">SAWYER</span>
+        <span class="logo-bottom">HOMEC</span>
+      </div>
+    </div>
+
+    <nav class="desktop-nav">
+      <a href="index.html">About Me</a>
+      <a href="scratch.html">Fly Fishing</a>
+      <a href="app.html">Web App</a>
+      <a href="resume.html">Resume</a>
+    </nav>
+
+    <button class="menu-toggle" id="menuToggle">☰</button>
+  </div>
+
+  <nav class="mobile-nav" id="mobileNav">
+    <a href="index.html">About Me</a>
+    <a href="scratch.html">Fly Fishing</a>
+    <a href="app.html">Web App</a>
+    <a href="resume.html">Resume</a>
+  </nav>
+</header>
+
+<main class="content-section">
+  <div class="container">
+
+    <!-- HEADER -->
+    <section class="resume-header">
+      <p class="eyebrow">Resume</p>
+      <h1>Sawyer Homec</h1>
+
+      <p class="section-text">
+        BYU student planning to go into finance. Hardworking, social, and someone
+        who shows up and gets things done.
+      </p>
+    </section>
+
+    <!-- GRID -->
+    <section class="resume-grid">
+
+      <!-- EDUCATION -->
+      <div class="resume-card">
+        <h2>Education</h2>
+        <h3>Brigham Young University</h3>
+        <p>Current student</p>
+        <p>Interested in pursuing a career in finance.</p>
+      </div>
+
+      <!-- WORK EXPERIENCE -->
+      <div class="resume-card">
+        <h2>Work Experience</h2>
+
+        <h3>In-N-Out Burger</h3>
+        <p>2 Years</p>
+        <ul class="custom-list">
+          <li>Worked in a fast-paced environment with constant customer interaction</li>
+          <li>Built strong teamwork and communication skills</li>
+          <li>Handled pressure and stayed consistent during busy shifts</li>
+        </ul>
+
+        <h3>Moving Company</h3>
+        <ul class="custom-list">
+          <li>Worked physically demanding job moving furniture and heavy items</li>
+          <li>Learned discipline, work ethic, and responsibility</li>
+          <li>Worked closely with a team to complete jobs efficiently</li>
+        </ul>
+      </div>
+
+      <!-- SKILLS -->
+      <div class="resume-card">
+        <h2>Skills</h2>
+        <ul class="custom-list">
+          <li>Strong communication and people skills</li>
+          <li>Hardworking and reliable</li>
+          <li>Team-oriented</li>
+          <li>Handles pressure well</li>
+          <li>Basic HTML, CSS, and web design</li>
+        </ul>
+      </div>
+
+      <!-- ATHLETICS -->
+      <div class="resume-card">
+        <h2>Athletics</h2>
+        <h3>Soccer</h3>
+        <p>Played competitively for most of my life</p>
+        <ul class="custom-list">
+          <li>Competed at a high level</li>
+          <li>Reached state championships</li>
+          <li>Developed discipline, leadership, and teamwork</li>
+        </ul>
+      </div>
+
+      <!-- FUTURE -->
+      <div class="resume-card">
+        <h2>Future Plans</h2>
+        <ul class="custom-list">
+          <li>Serving a mission in Mexico</li>
+          <li>Returning to BYU after my mission</li>
+          <li>Pursuing a career in finance</li>
+        </ul>
+      </div>
+
+      <!-- PERSONAL -->
+      <div class="resume-card">
+        <h2>About Me</h2>
+        <ul class="custom-list">
+          <li>Social and easy to get along with</li>
+          <li>Hardworking and consistent</li>
+          <li>Enjoys being outdoors and staying active</li>
+          <li>Always trying to improve and learn</li>
+        </ul>
+      </div>
+
+    </section>
+
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="container footer-content">
+    <p>© 2026 Sawyer Homec</p>
+    <p>Resume built in HTML</p>
+  </div>
+</footer>
+
+<script>
+const menuToggle = document.getElementById("menuToggle");
+const mobileNav = document.getElementById("mobileNav");
+
+menuToggle.addEventListener("click", () => {
+  mobileNav.style.display =
+    mobileNav.style.display === "flex" ? "none" : "flex";
+});
+</script>
+
+</body>
+</html>

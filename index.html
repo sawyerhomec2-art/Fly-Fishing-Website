@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sawyer Homec | Personal Website</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700;800&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="styles.css" />
+</head>
+
+<body>
+
+<header class="site-header">
+  <div class="container nav-container">
+    <div class="logo">
+      <div class="logo-circle">S</div>
+      <div class="logo-text">
+        <span class="logo-top">SAWYER</span>
+        <span class="logo-bottom">HOMEC</span>
+      </div>
+    </div>
+
+    <!-- 🔥 WORKING NAV -->
+    <nav class="desktop-nav">
+      <a href="index.html">About Me</a>
+      <a href="scratch.html">Fly Fishing</a>
+      <a href="app.html">Web App</a>
+      <a href="resume.html">Resume</a>
+    </nav>
+
+    <button class="menu-toggle" id="menuToggle">☰</button>
+  </div>
+
+  <nav class="mobile-nav" id="mobileNav">
+    <a href="index.html">About Me</a>
+    <a href="scratch.html">Fly Fishing</a>
+    <a href="app.html">Web App</a>
+    <a href="resume.html">Resume</a>
+  </nav>
+</header>
+
+<main>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="container hero-grid">
+      <div class="hero-text">
+        <p class="eyebrow">Personal Website</p>
+        <h1>About Me</h1>
+
+        <p class="hero-description">
+          Hey, I’m Sawyer. This is my personal site where I share a little about
+          who I am, what I like, and the things I care about.
+        </p>
+
+        <p class="hero-description">
+          Right now I’m preparing to serve a mission in Puebla North, and this
+          site is just a simple look into my life and interests.
+        </p>
+      </div>
+
+      <div class="hero-card">
+        <img src="IMG_3896.jpeg" alt="Photo of Sawyer" />
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section class="content-section">
+    <div class="container">
+      <h2>About Me</h2>
+
+      <p class="section-text">
+        I like being outside, music, fly fishing, and just doing stuff with people
+        I’m close with. I like things simple and real, and I tried to make this site
+        feel the same way.
+      </p>
+
+      <div class="info-grid">
+        <div class="info-card">
+          <h3>Who I Am</h3>
+          <p>
+            I’m a student at BYU, and I like learning things that are actually useful,
+            whether that’s school, coding, or just figuring stuff out on my own.
+          </p>
+        </div>
+
+        <div class="info-card">
+          <h3>My Interests</h3>
+          <ul>
+            <li>Fly fishing</li>
+            <li>Music and guitar</li>
+            <li>Photography</li>
+            <li>Road trips</li>
+          </ul>
+        </div>
+
+        <div class="info-card">
+          <h3>Right Now</h3>
+          <p>
+            Right now I’m getting ready for my mission, while also learning more about
+            coding and how to build better websites.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAVORITES -->
+  <section class="feature-section">
+    <div class="container">
+      <h2>Favorite Things</h2>
+
+      <div class="favorites-layout">
+        <div>
+          <ul class="custom-list">
+            <li>Fishing and being outside</li>
+            <li>Listening to music</li>
+            <li>Playing guitar</li>
+            <li>Taking pictures</li>
+            <li>Hanging out with friends</li>
+          </ul>
+        </div>
+
+        <div class="favorites-image">
+          <img
+            src="https://images.unsplash.com/photo-1506744038136-46273834b3fb"
+            alt="Nature"
+          />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAMILY -->
+  <section class="content-section">
+    <div class="container">
+      <h2>Family</h2>
+
+      <div class="family-box">
+        <ol class="ordered-list">
+          <li>Magnolia Homec</li>
+          <li>Fischer Homec</li>
+        </ol>
+
+        <p class="small-note">
+          My family means a lot to me and has had a big influence on who I am.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="content-section">
+    <div class="container">
+      <h2>Quick Message</h2>
+
+      <div class="contact-box">
+        <button onclick="showMessage()">Click Me</button>
+        <p id="messageText">Thanks for checking out my site.</p>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="container footer-content">
+    <p>© 2026 Sawyer Homec</p>
+    <p>Built with HTML, CSS, and JavaScript</p>
+  </div>
+</footer>
+
+<script>
+function showMessage() {
+  document.getElementById("messageText").innerText =
+    "Appreciate you checking out my site.";
+}
+
+const menuToggle = document.getElementById("menuToggle");
+const mobileNav = document.getElementById("mobileNav");
+
+menuToggle.addEventListener("click", () => {
+  mobileNav.style.display =
+    mobileNav.style.display === "flex" ? "none" : "flex";
+});
+</script>
+
+</body>
+</html>
